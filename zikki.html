@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Tosh Qaychi Qog‘oz</title>
+    
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f5f5f5;
+            margin-top: 40px;
+        }
+        
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <h1>✊ ✌️ ✋</h1>
+    <h3 id="turn">1-o‘yinchi tanlaydi</h3>
+    
+    <button onclick="play('tosh')">✊ Tosh</button>
+    <button onclick="play('qaychi')">✌️ Qaychi</button>
+    <button onclick="play('qogoz')">✋ Qog‘oz</button>
+    
+    <div id="result"></div>
+    <button onclick="reset()">🔄 Qayta</button>
+    
+    <script>
+        let choices = [];
+        let turnText = document.getElementById("turn");
+        let result = document.getElementById("result");
+        
+        function play(choice) {
+            choices.push(choice);
+            
+            if (choices.length === 1) {
+                turnText.textContent = "2-o‘yinchi tanlaydi";
+            } else {
+                showWinner();
+            }
+        }
+        
+        function showWinner() {
+            let [p1, p2] = choices;
+            let win =
+            p1 === p2 ? "🤝 Durang!" :
+            (p1 === "tosh" && p2 === "qaychi") ||
+            (p1 === "qaychi" && p2 === "qogoz") ||
+            (p1 === "qogoz" && p2 === "tosh")
+            ? "🎉 1-o‘yinchi yutdi!"
+            : "🎉 2-o‘yinchi yutdi!";
+            
+            result.innerHTML =
+            `1-o‘yinchi: <b>${p1}</b><br>
+             2-o‘yinchi: <b>${p2}</b><br><br>${win}`;
+        }
+        
+        function reset() {
+            choices = [];
+            turnText.textContent = "1-o‘yinchi tanlaydi";
+            result.textContent = "";
+        }
+    </script>
+    
+</body>
+</html>
