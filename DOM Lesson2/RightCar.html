@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mashina</title>
+    <style>
+        body {
+            height:100vh;
+            margin:0;
+            background:#eee;
+            overflow:hidden;
+        }
+        #car {
+            width: 80px;
+            height: 40px;
+            background: red;
+            position: absolute;
+            top: 200px;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="car"></div>
+    
+    <script>
+        let car = document.getElementById("car");
+        let x = 0;
+        
+        document.addEventListener("keydown", e => {
+            if (e.key === "r") {
+                let move = setInterval(() => {
+                    x += 2;
+                    car.style.left = x + "px";
+                    
+                    if (x + 80 >= window.innerWidth) {
+                        document.body.style.background = "green";
+                        clearInterval(move);
+                    }
+                }, 20);
+            }
+        });
+    </script>
+    
+</body>
+</html>

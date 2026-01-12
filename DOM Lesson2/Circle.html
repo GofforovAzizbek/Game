@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Doira</title>
+    <style>
+        body { 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height:100vh; 
+        }
+        #circle {
+            width: 100px;
+            height: 100px;
+            background: red;
+            border-radius: 50%;
+            margin: 50px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="circle"></div>
+    
+    <script>
+        let circle = document.getElementById("circle");
+        let size = 100;
+        
+        document.addEventListener("keydown", e => {
+            if (e.key === "+") size += 10;
+            if (e.key === "-") size -= 10;
+            if (e.key === "s") circle.style.background = "yellow";
+            if (e.key === "k") circle.style.background = "blue";
+            
+            circle.style.width = size + "px";
+            circle.style.height = size + "px";
+        });
+    </script>
+    
+</body>
+</html>
