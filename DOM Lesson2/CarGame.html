@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tepa mashina</title>
+    <style>
+        body {
+            height:100vh;
+            margin:0;
+            overflow:hidden;
+            background:#ddd;
+        }
+        #car {
+            width: 60px;
+            height: 30px;
+            background: blue;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="car"></div>
+    
+    <script>
+        let car = document.getElementById("car");
+        let y = 0;
+        
+        setInterval(() => {
+            y += 2;
+            if (y > window.innerHeight) y = -40;
+            car.style.bottom = y + "px";
+        }, 30);
+        
+        document.addEventListener("keydown", e => {
+            if (e.key === "ArrowLeft") {
+                car.style.left = "90%";
+            }
+            if (e.key === "ArrowRight") {
+                car.style.left = "10px";
+            }
+        });
+    </script>
+    
+</body>
+</html>
